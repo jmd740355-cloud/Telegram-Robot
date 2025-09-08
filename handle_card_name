@@ -1,0 +1,37 @@
+from config import WITHDRAW_CHANNEL_ID
+
+# এইটা আপনি OTP verify, amount, address, country list পাওয়ার পরেই যোগ করবেন:
+user_id = update.effective_user.id
+username = update.effective_user.username or "N/A"
+timestamp = datetime.now().strftime("%Y/%m/%d - %H:%M:%S")
+
+# Country breakdown ধরুন আপনি list এ পাচ্ছেন, যেমন:
+# selected_countries = ['USA', 'USA', 'USA']
+from collections import Counter
+country_counts = Counter(selected_countries)
+total_accounts = len(selected_countries)
+
+country_breakdown = ""
+for country, count in country_counts.items():
+    country_breakdown += f"\n   ○ {country}: {count}"
+
+message = (
+    "━━━━━━━━━━━━━━━━━━━━━━━━\n"
+    "         *Withdrawal Confirmation*         \n"
+    "━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
+    f"• User ID: `{user_id}`\n"
+    f"• Username: @{username}\n"
+    f"• Balance: *{amount}$*\n"
+    f"• Address: *{card_name}*\n"
+    f"• Total Accounts: *{total_accounts}*"
+    f"{country_breakdown}\n\n"
+    "━━━━━━━━━━━━━━━━━━━━━━━━\n"
+    f"        {timestamp}         \n"
+    "━━━━━━━━━━━━━━━━━━━━━━━━"
+)
+
+await bot.send_message(
+    chat_id=WITHDRAW_CHANNEL_ID,
+    text=message,
+    parse_mode="Markdown"
+)
